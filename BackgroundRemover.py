@@ -25,6 +25,7 @@ while True:
     success, img = cap.read()
     # imgOut = segmentor.removeBG(img, (255,0,255), threshold=0.83)
     imgOut = segmentor.removeBG(img, imgList[indexImg], threshold=0.8)
+    imgOut = cv2.convertScaleAbs(imgOut)
 
     imgStack = cvzone.stackImages([img, imgOut], 2,1)
     _, imgStack = fpsReader.update(imgStack)
